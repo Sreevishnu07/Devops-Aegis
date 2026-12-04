@@ -6,7 +6,7 @@ class sentinel_baseline (
   Array[String] $base_packages = ['curl', 'jq'],
   Array[String] $role_packages = [],
 ) {
-  $packages_to_install = unique(concat($base_packages, $role_packages))
+  $packages_to_install = unique($base_packages + $role_packages)
 
   package { $packages_to_install:
     ensure => installed,
